@@ -1,3 +1,33 @@
+# Coordinate systems
+When we talk about coordinate systems in the  terms of OpenGL, there are 5 coordinate systems defined:
+1. Local space (or object space)
+2. World space
+3. View space (or eye space)
+4. Clip space
+5. Screen space
+
+To convert between the different systems, we use transformation matrices. There are 3 primary transformation matrices that define the borders:
+1. model
+2. view
+3. projection
+
+## Local space
+Local space is the coordinate space that is local to the object, where your object begins in. All models created in a 3D model application (such as Blender) will most likely have their origin at `(0, 0, 0)`. Al the vertices that define the model are therefore in local space - they're all local to the object.
+
+## World space
+World space defines the bigger scale of a world. If all 3D models are directly imported into a game world, they'd most likely be stacked inside one another unless moved around _relative to the world coordinate space_. This is where the **model matrix** comes in handy.
+
+The model matrix is a transformation matrix that translates (moves), scales and rotates objects to place it in the world at a location/orientation they belong to.
+
+## View space
+The view space is commonly referred to as the camera of OpenGL and is often referred to as _camera space_ or _eye space_. The view space is therefore the space as seen from the camera's point of view. Converting a vertex from world space to view space is done using the **view matrix**.
+
+## Clip space
+OpenGL automatically discard vertices that fall outside of its expected coordinate range of `-1.0` and `1.0`. This is also known as _clipping_. The transform vertex coordinates from view space to clip space, a **projection matrix** is used.
+
+# Transformaiton
+The model matrix defines how we go from local space to world space
+
 Transformation consists of 3 terms:
 - Scale
 - Rotation
@@ -8,35 +38,40 @@ Before we can understand how to scale, rotate and translate a vertex, we first n
 ## Matrix mathematics
 The most simple form of a matrix, is the identity matrix. An identity matrix has all its values along the diagonal, set to `1` and an identity matrix does not alter our vertex in any way during matrix multiplication. An identity matrix has the following form:
 
-```
-1, 0, 0, 0
-0, 1, 0, 0
-0, 0, 1, 0
-0, 0, 0, 1
-```
+$`\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix}`$
 
 Consider the following vector:
 
-```
-1,
-2,
-3,
-4
-```
+$`\begin{bmatrix}
+1 \\
+2 \\
+3 \\
+1
+\end{bmatrix}`$
 
 If we were to perform matrix multiplication with the given vector, we would first multiple all values of the matrix' first row (`1, 0, 0, 0`) with the first column of the vector (in reality we only have 1 column in the vector, and 4 rows), which would result in the following math:
 
-```
-[1*1, 2*0, 3*0, 4*0]
-```
-
-This could also be displayed as 
-
-```
-[x*1, y*2, z*2, w*0]
-```
-
-and this ultimately gives us: `x*1`
+$`\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & 1 & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1 \\
+\end{bmatrix} * \begin{bmatrix}
+1 \\
+2 \\
+3 \\
+1
+\end{bmatrix} = \begin{bmatrix}
+1 \\
+2 \\
+3 \\
+1
+\end{bmatrix}`$
 
 ## Scale
 Scale defines 
