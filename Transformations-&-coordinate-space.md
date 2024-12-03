@@ -27,7 +27,7 @@ The view space is commonly referred to as the camera of OpenGL and is often refe
 ## Clip space
 OpenGL automatically discard vertices that fall outside of its expected coordinate range of `-1.0` and `1.0`. This is also known as _clipping_. The transform vertex coordinates from view space to clip space, a **projection matrix** is used.
 
-# Transformaiton
+# Transformations
 The model matrix defines how we go from local space to world space
 
 Transformation consists of 3 terms:
@@ -63,17 +63,138 @@ $`\begin{bmatrix}
 0 & 1 & 0 & 0 \\
 0 & 0 & 1 & 0 \\
 0 & 0 & 0 & 1 \\
-\end{bmatrix} * \begin{bmatrix}
+\end{bmatrix} *
+\begin{pmatrix}
 1 \\
 2 \\
 3 \\
 1
-\end{bmatrix} = \begin{bmatrix}
+\end{pmatrix} =
+\begin{pmatrix}
 1 \\
 2 \\
 3 \\
 1
-\end{bmatrix}`$
+\end{pmatrix}`$
 
-## Scale
-Scale defines 
+## Transformation matrices
+### Scale matrix
+$`\begin{bmatrix}
+S_x & 0 & 0 & 0 \\
+0 & S_y & 0 & 0 \\
+0 & 0 & S_z & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix} *
+\begin{pmatrix}
+x \\
+y \\
+z \\
+1
+\end{pmatrix} =
+\begin{pmatrix}
+S_x * x \\
+S_y * y \\
+S_z * z \\
+1
+\end{pmatrix}`$
+
+### Rotation matrix
+
+_Rotation around the X-axis:_
+
+$`
+\begin{bmatrix}
+1 & 0 & 0 & 0 \\
+0 & \cos\theta & -\sin\theta & 0 \\
+0 & \sin\theta & \cos\theta & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix} *
+\begin{pmatrix}
+x \\
+y \\
+z \\
+1
+\end{pmatrix} =
+\begin{pmatrix}
+x \\
+\cos\theta * y - \sin\theta * z \\
+\sin\theta * y + \cos\theta * z \\
+1
+\end{pmatrix}
+`$
+
+_Rotation around the Y-axis:_
+
+$`
+\begin{bmatrix}
+\cos\theta & 0 & \sin\theta & 0 \\
+0 & 1 & 0 & 0 \\
+-\sin\theta & 0 & \cos\theta & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix} *
+\begin{pmatrix}
+x \\
+y \\
+z \\
+1
+\end{pmatrix} =
+\begin{pmatrix}
+\cos\theta * x + \sin\theta * z \\
+y \\
+-\sin\theta * x + \cos\theta * z \\
+1
+\end{pmatrix}
+`$
+
+_Rotation around the Z-axis:_
+
+$`
+\begin{bmatrix}
+\cos\theta & \sin\theta & 0 & 0 \\
+\sin\theta & \cos\theta & 0 & 0 \\
+0 & 0 & 1 & 0 \\
+0 & 0 & 0 & 1
+\end{bmatrix} *
+\begin{pmatrix}
+x \\
+y \\
+z \\
+1
+\end{pmatrix} =
+\begin{pmatrix}
+\cos\theta * x - \sin\theta * y \\
+\sin\theta * x + \cos\theta * y \\
+z \\
+1
+\end{pmatrix}
+`$
+
+### Translation matrix
+$`\begin{bmatrix}
+1 & 0 & 0 & T_x \\
+0 & 1 & 0 & T_y \\
+0 & 0 & 1 & T_z \\
+0 & 0 & 0 & 1
+\end{bmatrix} *
+\begin{pmatrix}
+x \\
+y \\
+z \\
+1
+\end{pmatrix} =
+\begin{pmatrix}
+x + T_x \\
+y + T_y \\
+z + T_z \\
+1
+\end{pmatrix}`$
+
+## Applying transformations
+Its important to note that matrix multiplication is not commutative, which basically means their order is important. When multiplying matrices the right-most matrix is first multiplied with the vector so the multiplication should be read from right to left.
+
+Because of this, the correct order should be:
+1. Scaling
+2. Rotation
+3. Translation
+
+The correct operation would then be: `model = scaling * rotation * translation;`
