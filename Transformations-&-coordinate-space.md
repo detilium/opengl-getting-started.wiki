@@ -11,6 +11,8 @@ To convert between the different systems, we use transformation matrices. There 
 2. view
 3. projection
 
+![107613437-ab973700-6c8b-11eb-99a8-d08c99fc0d73](https://github.com/user-attachments/assets/1e4db837-ce30-4e20-ba07-ca6e44297767)
+
 ## Local space
 Local space is the coordinate space that is local to the object, where your object begins in. All models created in a 3D model application (such as Blender) will most likely have their origin at `(0, 0, 0)`. Al the vertices that define the model are therefore in local space - they're all local to the object.
 
