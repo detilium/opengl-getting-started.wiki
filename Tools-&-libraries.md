@@ -21,3 +21,9 @@ CMake is available for download from their website at https://cmake.org/download
 GLAD is an [open source](https://github.com/Dav1dde/glad) library that manages all that cumbersome work we talked about. GLAD has a slightly different configuration setup than most common open source libraries. GLAD uses a web service where we can tell GLAD for which version of OpenGL we'd like to define and load all relevant OpenGL functions according to that version.
 
 GLAD is available for download from the web service at http://glad.dav1d.de/.
+
+# Assimp
+Assimp (_also known as Open Asset import Library_) is a library that helps to load 3D models from a variety of formats (_.fbx, .obj, etc._). Assimp supports up to 40 different model file formats. All supported formats can be seen in the [documentation](https://assimp-docs.readthedocs.io/en/latest/about/introduction.html). It is recommended to [build Assimp from source](https://assimp-docs.readthedocs.io/en/latest/about/quickstart.html#building-the-library-from-scratch) using CMake.
+
+Assimp source is available for download from their repo at https://github.com/assimp/assimp.
+
