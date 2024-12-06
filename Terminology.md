@@ -35,5 +35,6 @@ Depth testing is used to calculate whether some object is in front of another ob
 
 Depths testing is used to correctly render the objects based on their distance to the camera (_which object is in front of which and should block_) without having to think about the rendering order of objects.
 
-The best explanation I've been able to find is by GetIntoGameDev on YouTube. The video explanation can be found at the below.
+The best explanation I've been able to find is by GetIntoGameDev on YouTube. The video explanation can be found at the below YouTube link.
+
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/KLFT6oXkmvo/0.jpg)](https://youtu.be/KLFT6oXkmvo?si=Iz9yMHvRbP8qCw43&t=193)
