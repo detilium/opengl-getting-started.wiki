@@ -38,3 +38,15 @@ Depths testing is used to correctly render the objects based on their distance t
 The best explanation I've been able to find is by GetIntoGameDev on YouTube. The video explanation can be found at the below YouTube link.
 
 [![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/KLFT6oXkmvo/0.jpg)](https://youtu.be/KLFT6oXkmvo?si=Iz9yMHvRbP8qCw43&t=193)
+
+Depth testing is enabled with OpenGL using the following code (_GLAD_):
+
+```cpp
+glEnable(GL_DEPTH_TEST);
+```
+
+With depth testing enabled, remember to clear the depth buffer on each render cycle:
+
+```cpp
+glClear(GL_DEPTH_BUFFER_BIT);
+```
