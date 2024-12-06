@@ -29,3 +29,11 @@ The graphics pipeline takes as input a set of 3D coordinates and transforms thes
 Some of these shaders are configurable by the developer which allows us to write our own shaders to replace the existing default shaders. This gives us much more fine-grained control over specific parts of the pipeline and because they run on the GPU, they can also save us valuable CPU time. Shaders are written in the OpenGL Shading Language (GLSL).
 
 ![pipeline](https://github.com/user-attachments/assets/88c0eb72-bc12-4368-b803-5b23c2178583)
+
+# Depth testing
+Depth testing is used to calculate whether some object is in front of another object. Imagine drawing 2 objects onto the scene, one in front of the other. By default, depth testing is enabled, thus the object that is rendered last, overrides whatever fragments have already been rendered. All this boils down to, is that the rendering order matters whenever speaking of 3D perspective, unless depth testing is enabled.
+
+Depths testing is used to correctly render the objects based on their distance to the camera (_which object is in front of which and should block_) without having to think about the rendering order of objects.
+
+The best explanation I've been able to find is by GetIntoGameDev on YouTube. The video explanation can be found at the below.
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/KLFT6oXkmvo/0.jpg)](https://youtu.be/KLFT6oXkmvo?si=Iz9yMHvRbP8qCw43&t=193)
